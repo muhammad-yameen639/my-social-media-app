@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - SocialApp</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">SocialApp</div>
+
+        <div class="nav-actions">
+            <button class="icon-btn" aria-label="Notifications">🔔</button>
+            <button class="icon-btn" aria-label="Messages">💬</button>
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </div>
+    </header>
+
+    <main class="profile-container">
+
+        <!-- Cover -->
+        <section class="profile-header">
+
+            <div class="cover-photo">
+                <img
+                    src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=80"
+                    alt="Cover photo"
+                >
+            </div>
+
+            <div class="profile-info">
+
+                <div class="profile-picture">
+                    <img
+                        src="https://i.pravatar.cc/300?img=12"
+                        alt="Profile picture"
+                    >
+                </div>
+
+                <div class="profile-actions">
+                    <button class="edit-btn" id="editProfileBtn">
+                        Edit Profile
+                    </button>
+
+                    <button class="more-btn" aria-label="More options">
+                        ⋯
+                    </button>
+                </div>
+
+                <div class="profile-details">
+
+                    <h1 id="profileName">Alex Johnson</h1>
+
+                    <p class="username">@alexjohnson</p>
+
+                    <p class="bio" id="profileBio">
+                        Developer • Designer • Creator 🚀
+                        <br>
+                        Building something amazing every day.
+                    </p>
+
+                    <div class="profile-meta">
+                        <span>📍 Karachi, Pakistan</span>
+                        <span>🔗 socialapp.com/alex</span>
+                        <span>📅 Joined January 2025</span>
+                    </div>
+
+                    <div class="stats">
+
+                        <div class="stat">
+                            <strong id="postCount">128</strong>
+                            <span>Posts</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong id="followersCount">2.4K</strong>
+                            <span>Followers</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>486</strong>
+                            <span>Following</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="profile-tabs">
+
+            <button class="tab active" data-tab="posts">
+                Posts
+            </button>
+
+            <button class="tab" data-tab="media">
+                Media
+            </button>
+
+            <button class="tab" data-tab="likes">
+                Likes
+            </button>
+
+        </nav>
+
+        <!-- Content -->
+        <section class="profile-content">
+
+            <div class="tab-content active" id="posts">
+
+                <article class="post">
+
+                    <div class="post-user">
+                        <img
+                            src="https://i.pravatar.cc/100?img=12"
+                            alt="Alex Johnson"
+                        >
+
+                        <div>
+                            <strong>Alex Johnson</strong>
+                            <span>@alexjohnson · 2h</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Just finished building a new feature for my social
+                        media app! 🚀
+                    </p>
+
+                    <div class="post-actions">
+                        <button>💬 24</button>
+                        <button>🔁 12</button>
+                        <button class="like-btn">♡ 86</button>
+                        <button>↗ Share</button>
+                    </div>
+
+                </article>
+
+                <article class="post">
+
+                    <div class="post-user">
+                        <img
+                            src="https://i.pravatar.cc/100?img=12"
+                            alt="Alex Johnson"
+                        >
+
+                        <div>
+                            <strong>Alex Johnson</strong>
+                            <span>@alexjohnson · 1d</span>
+                        </div>
+                    </div>
+
+                    <p>
+                        Working on my next project. What do you think about
+                        the new design? 🎨
+                    </p>
+
+                    <div class="post-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1000&q=80"
+                            alt="Design project"
+                        >
+                    </div>
+
+                    <div class="post-actions">
+                        <button>💬 31</button>
+                        <button>🔁 8</button>
+                        <button class="like-btn">♡ 124</button>
+                        <button>↗ Share</button>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="tab-content" id="media">
+
+                <div class="media-grid">
+
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Media">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" alt="Media">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Media">
+
+                </div>
+
+            </div>
+
+            <div class="tab-content" id="likes">
+
+                <div class="empty-state">
+                    <div>❤️</div>
+                    <h2>Liked posts</h2>
+                    <p>Posts you like will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal hidden" id="editModal">
+
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <h2>Edit Profile</h2>
+
+                <button id="closeModal" class="close-btn">
+                    ×
+                </button>
+            </div>
+
+            <form id="profileForm">
+
+                <label for="name">
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    value="Alex Johnson"
+                    required
+                >
+
+                <label for="bio">
+                    Bio
+                </label>
+
+                <textarea
+                    id="bio"
+                    rows="4"
+                    required
+                >Developer • Designer • Creator 🚀</textarea>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="profile.js"></script>
+
+</body>
+</html>
